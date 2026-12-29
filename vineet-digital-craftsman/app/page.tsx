@@ -94,6 +94,7 @@ export default function Home() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [formError, setFormError] = useState('');
+  const [mailtoFallback, setMailtoFallback] = useState('');
   const [email, setEmail] = useState('');
   const [active, setActive] = useState('');
   
@@ -646,6 +647,7 @@ export default function Home() {
               e.preventDefault();
               setSending(true);
               setFormError('');
+              setMailtoFallback('');
               const form = e.currentTarget;
               const data = Object.fromEntries(new FormData(form).entries());
               try {
@@ -655,7 +657,14 @@ export default function Home() {
                   body: JSON.stringify(data)
                 });
                 const result = await response.json();
-                if (!response.ok) throw new Error(result.error || 'Please try again.');
+                if (!response.ok) {
+                  if (response.status === 503) {
+                    const subj = encodeURIComponent(`[Portfolio] ${String(data.subject || 'Inquiry')}`);
+                    const body = encodeURIComponent(`From: ${String(data.name || '')} <${String(data.email || '')}>\n\n${String(data.message || '')}`);
+                    setMailtoFallback(`mailto:hello@vineet.dev?subject=${subj}&body=${body}`);
+                  }
+                  throw new Error(result.error || 'Please try again.');
+                }
                 setSent(true);
                 form.reset();
                 setEmail('');
@@ -706,6 +715,14 @@ export default function Home() {
             </button>
             <span role="status" className="form-foot">
               {formError || (sent ? 'Thanks for reaching out — I’ll be in touch soon.' : 'NO SPAM. NO PRESSURE. JUST A CONVERSATION.')}
+              {mailtoFallback && (
+                <>
+                  {' '}
+                  <a href={mailtoFallback} className="text-link" style={{ marginLeft: 8, textDecoration: 'underline' }}>
+                    Send via email app <ArrowUpRight size={13} />
+                  </a>
+                </>
+              )}
             </span>
           </form>
         </div>

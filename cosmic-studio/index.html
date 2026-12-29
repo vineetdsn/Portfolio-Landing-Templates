@@ -198,8 +198,227 @@
       font-weight: 500;
       color: var(--text-muted);
       max-width: 320px;
-      margin: 0 auto;
+      margin: 0 auto 18px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-cta-row {
+      display: inline-flex;
+      gap: 10px;
+      pointer-events: auto;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cosmic-btn {
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cosmic-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .cosmic-btn-primary {
+      background: #ffffff;
+      color: #20124d;
+      border-color: #ffffff;
+    }
+
+    .cosmic-btn-primary:hover {
+      background: #f0eaff;
+      color: #160a38;
+    }
+
+    /* Mission Control Glassmorphic Drawer / Modal */
+    .panel-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 10, 32, 0.56);
+      backdrop-filter: blur(6px);
+      z-index: 40;
+      display: none;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .panel-backdrop.open {
+      display: grid;
+    }
+
+    .cosmic-panel {
+      width: min(620px, 100%);
+      max-height: calc(100% - 24px);
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(24, 30, 74, 0.94), rgba(14, 18, 48, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 24px 26px 26px;
+      box-shadow: 0 28px 70px rgba(4, 6, 20, 0.65);
+      color: #ffffff;
+      user-select: text;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-kicker {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #a9e4ff;
+      margin-bottom: 4px;
+    }
+
+    .panel-title {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .panel-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .panel-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+
+    .panel-lead {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .panel-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .panel-item h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .panel-item p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #d6cef5;
+    }
+
+    .panel-item-meta {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #55cbf9;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .job-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .job-row strong {
+      display: block;
+      font-size: 13.5px;
+    }
+
+    .job-row small {
+      color: #c8bef0;
+      font-size: 11.5px;
+    }
+
+    .cosmic-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cosmic-form label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #d8d0f8;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cosmic-form input,
+    .cosmic-form textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(9, 13, 38, 0.72);
+      color: #ffffff;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .cosmic-form input:focus,
+    .cosmic-form textarea:focus {
+      border-color: #55cbf9;
+    }
+
+    .cosmic-status {
+      font-size: 12.5px;
+      color: #7ee7b8;
+      margin-top: 6px;
+      min-height: 18px;
     }
 
     /* Bottom Left Social Media Links */
@@ -280,15 +499,15 @@
 
     <!-- Top Navigation -->
     <header class="topbar">
-      <a class="brand" href="#home">Company</a>
+      <a class="brand" href="#home" data-panel="home">Cosmic Studio</a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about">About</a>
+        <a href="#about" data-panel="about">About</a>
         <span class="sep">.</span>
-        <a href="#portfolio">Portfolio</a>
+        <a href="#portfolio" data-panel="portfolio">Portfolio</a>
         <span class="sep">.</span>
-        <a href="#job">Job</a>
+        <a href="#job" data-panel="job">Careers</a>
         <span class="sep">.</span>
-        <a class="nav-contact" href="#contact">
+        <a class="nav-contact" href="#contact" data-panel="contact">
           Contact
           <svg class="sparkle" viewBox="0 0 16 16" fill="currentColor">
             <path d="M8 0L9.4 6.6L16 8L9.4 9.4L8 16L6.6 9.4L0 8L6.6 6.6Z"/>
@@ -301,7 +520,11 @@
     <section class="content" id="hero-text" aria-labelledby="error-code">
       <h1 id="error-code">404</h1>
       <h2>Why am I here?</h2>
-      <p class="description">It seem like the page that you are looking for is no longer here</p>
+      <p class="description">It seems like the page you are looking for is no longer here.</p>
+      <div class="hero-cta-row">
+        <button type="button" class="cosmic-btn cosmic-btn-primary" data-panel="portfolio">Explore Portfolio</button>
+        <button type="button" class="cosmic-btn" data-panel="contact">Contact Studio</button>
+      </div>
     </section>
 
     <!-- SVG Layer for Parallax Clouds, Astronaut, Rocket, Tether and Satellite -->
@@ -584,25 +807,25 @@
 
     <!-- Social Media Links (Bottom-Left) -->
     <footer class="socials" aria-label="Social media links">
-      <a class="social-btn" href="#instagram" aria-label="Instagram">
+      <a class="social-btn" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
         </svg>
       </a>
-      <a class="social-btn" href="#twitter" aria-label="Twitter">
+      <a class="social-btn" href="https://x.com" target="_blank" rel="noreferrer" aria-label="X / Twitter">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
         </svg>
       </a>
-      <a class="social-btn" href="#youtube" aria-label="YouTube">
+      <a class="social-btn" href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
           <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"/>
         </svg>
       </a>
-      <a class="social-btn" href="#dribbble" aria-label="Dribbble">
+      <a class="social-btn" href="https://dribbble.com" target="_blank" rel="noreferrer" aria-label="Dribbble">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"/>
           <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"/>
@@ -611,6 +834,20 @@
         </svg>
       </a>
     </footer>
+
+    <!-- Interactive Mission Control Panels (About, Portfolio, Careers, Contact) -->
+    <div class="panel-backdrop" id="panel-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="cosmic-panel" id="cosmic-panel">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker" id="panel-kicker">Cosmic Studio</span>
+            <h3 class="panel-title" id="panel-title">About</h3>
+          </div>
+          <button type="button" class="panel-close" id="panel-close" aria-label="Close panel">×</button>
+        </div>
+        <div id="panel-body"></div>
+      </div>
+    </div>
   </main>
 
   <!-- ============================================== -->
@@ -1052,6 +1289,7 @@
       // 7. INTERACTIVE GRAVITATIONAL SHOCKWAVE ON CLICK
       // ==========================================
       stage.addEventListener('click', (e) => {
+        if (e.target.closest('.topbar, .socials, .panel-backdrop, .hero-cta-row')) return;
         const rect = stage.getBoundingClientRect();
         const clickX = e.clientX - rect.left;
         const clickY = e.clientY - rect.top;
@@ -1092,6 +1330,160 @@
 
         // GSAP slight shake on hero text
         gsap.fromTo(heroText, { x: "-=5" }, { x: "+=5", duration: 0.08, repeat: 3, yoyo: true, ease: "none" });
+      });
+
+      // ==========================================
+      // 8. MISSION CONTROL PANELS (NAV + CTAs)
+      // ==========================================
+      const backdrop = document.getElementById('panel-backdrop');
+      const panelEl = document.getElementById('cosmic-panel');
+      const kickerEl = document.getElementById('panel-kicker');
+      const titleEl = document.getElementById('panel-title');
+      const bodyEl = document.getElementById('panel-body');
+      const closeBtn = document.getElementById('panel-close');
+
+      const PANELS = {
+        about: {
+          kicker: '01 · Mission Brief',
+          title: 'About Cosmic Studio',
+          html: `
+            <p class="panel-lead">Even when you drift off course, we build web experiences that feel cinematic, tactile, and impossibly smooth at 60 FPS.</p>
+            <div class="panel-grid">
+              <div class="panel-item">
+                <h4>Interactive 3D</h4>
+                <p>Real-time WebGL worlds, shaders, and spring-physics motion rigs tuned for every viewport.</p>
+                <span class="panel-item-meta">Three.js · GLSL</span>
+              </div>
+              <div class="panel-item">
+                <h4>Product Engineering</h4>
+                <p>Fast, accessible frontend architectures built with semantic HTML, React, and Next.js.</p>
+                <span class="panel-item-meta">UI Systems</span>
+              </div>
+              <div class="panel-item">
+                <h4>Motion Craft</h4>
+                <p>Purposeful transitions, micro-feedback, and particle choreography powered by GSAP.</p>
+                <span class="panel-item-meta">GSAP · Canvas</span>
+              </div>
+            </div>
+          `
+        },
+        portfolio: {
+          kicker: '02 · Selected Launches',
+          title: 'Portfolio',
+          html: `
+            <p class="panel-lead">Recent interactive builds across WebGL storytelling, spatial dashboards, and design systems.</p>
+            <div class="panel-grid">
+              <div class="panel-item">
+                <h4>Orbit OS</h4>
+                <p>Browser-based spatial launcher with live physics cards and low-latency transitions.</p>
+                <span class="panel-item-meta">2026 · WebGL</span>
+              </div>
+              <div class="panel-item">
+                <h4>Nebula Pay</h4>
+                <p>Calm multi-currency checkout crafted for high mobile conversion and zero clutter.</p>
+                <span class="panel-item-meta">2025 · Product</span>
+              </div>
+              <div class="panel-item">
+                <h4>Lunar Showroom</h4>
+                <p>Interactive 3D hardware explorer with procedural lighting and real-time orbit camera.</p>
+                <span class="panel-item-meta">2026 · Three.js</span>
+              </div>
+            </div>
+          `
+        },
+        job: {
+          kicker: '03 · Join The Crew',
+          title: 'Open Positions',
+          html: `
+            <p class="panel-lead">Small remote team shipping playful, high-craft interfaces. Click Apply to pre-fill a note in Contact.</p>
+            <div class="job-row">
+              <div><strong>Creative Frontend Engineer</strong><small>Remote · React, Three.js, CSS Motion</small></div>
+              <button type="button" class="cosmic-btn" data-apply="Creative Frontend Engineer">Apply ↗</button>
+            </div>
+            <div class="job-row">
+              <div><strong>3D Motion Designer</strong><small>Remote · Blender, GSAP, Lighting</small></div>
+              <button type="button" class="cosmic-btn" data-apply="3D Motion Designer">Apply ↗</button>
+            </div>
+            <div class="job-row">
+              <div><strong>WebGL Shader Artist</strong><small>Contract · GLSL, Post-processing</small></div>
+              <button type="button" class="cosmic-btn" data-apply="WebGL Shader Artist">Apply ↗</button>
+            </div>
+          `
+        },
+        contact: {
+          kicker: '04 · Open Channel',
+          title: 'Contact Studio',
+          html: `
+            <p class="panel-lead">Tell us about the experience you want to launch, or email <a href="mailto:hello@cosmicstudio.dev" style="color:#55cbf9;font-weight:700;">hello@cosmicstudio.dev</a> directly.</p>
+            <form class="cosmic-form" id="cosmic-contact-form">
+              <label>Name<input name="name" required placeholder="Your name" /></label>
+              <label>Email<input name="email" type="email" required placeholder="you@domain.com" /></label>
+              <label>Message<textarea name="message" rows="3" required placeholder="Project idea, role, or timeline..."></textarea></label>
+              <div style="display:flex;gap:10px;align-items:center;margin-top:4px;flex-wrap:wrap;">
+                <button type="submit" class="cosmic-btn cosmic-btn-primary">Transmit Message ↗</button>
+              </div>
+              <div class="cosmic-status" id="cosmic-form-status" role="status"></div>
+            </form>
+          `
+        }
+      };
+
+      function openPanel(key, prefillRole = '') {
+        if (key === 'home') {
+          closePanel();
+          astroPhysics.vx = 0;
+          astroPhysics.vy = -2;
+          astroPhysics.vRot = 0;
+          return;
+        }
+        const data = PANELS[key];
+        if (!data) return;
+        kickerEl.textContent = data.kicker;
+        titleEl.textContent = data.title;
+        bodyEl.innerHTML = data.html;
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+
+        bodyEl.querySelectorAll('[data-apply]').forEach((btn) => {
+          btn.addEventListener('click', () => openPanel('contact', btn.getAttribute('data-apply')));
+        });
+
+        const form = bodyEl.querySelector('#cosmic-contact-form');
+        if (form) {
+          const msgField = form.querySelector('textarea[name="message"]');
+          if (prefillRole && msgField) {
+            msgField.value = `Applying for: ${prefillRole}\n\nHere is a quick link to my work: `;
+          }
+          form.addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const status = bodyEl.querySelector('#cosmic-form-status');
+            const fd = new FormData(form);
+            const name = String(fd.get('name') || '').trim();
+            status.textContent = `Signal received, ${name}. You can also email hello@cosmicstudio.dev to follow up.`;
+            form.reset();
+          });
+        }
+      }
+
+      function closePanel() {
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('[data-panel]').forEach((el) => {
+        el.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          openPanel(el.getAttribute('data-panel'));
+        });
+      });
+
+      closeBtn.addEventListener('click', closePanel);
+      backdrop.addEventListener('click', (ev) => {
+        if (ev.target === backdrop) closePanel();
+      });
+      panelEl.addEventListener('click', (ev) => ev.stopPropagation());
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') closePanel();
       });
     })();
   </script>

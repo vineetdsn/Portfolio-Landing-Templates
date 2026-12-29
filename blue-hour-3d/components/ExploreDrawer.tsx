@@ -12,7 +12,8 @@ import {
   Briefcase, 
   Award,
   Terminal,
-  FolderGit2
+  FolderGit2,
+  Download
 } from 'lucide-react'
 import { projects, skills, timeline } from './data'
 import { sound } from './audio'
@@ -188,7 +189,16 @@ export default function ExploreDrawer({ isOpen, onClose, onSelectExperience }: P
 
             {/* Bottom Footer Action */}
             <div className="drawer-footer">
-              <span className="drawer-footer-note">Handcrafted with Three.js & Next.js 14</span>
+              <a
+                href="/resume.md"
+                download="resume.md"
+                className="drawer-explore-close-btn"
+                style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                onClick={() => sound.click(680)}
+              >
+                <Download size={14} />
+                <span>Resume</span>
+              </a>
               <button 
                 className="drawer-explore-close-btn"
                 onClick={() => { sound.click(450); onClose(); }}

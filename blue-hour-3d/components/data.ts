@@ -11,7 +11,7 @@ export const projects=[
 ]
 export const timeline=[
  {date:'2024 — NOW',kind:'INDEPENDENT PRACTICE',title:'Frontend Developer',org:'Freelance · Working worldwide',description:'Partnering with ambitious teams to shape polished digital products, from the first sketch to the last interaction.'},
- {date:'2022 — 2024',kind:'PRODUCT ENGINEERING',title:'Frontend Engineer',org:'Studio / Product team · Replace with details',description:'Built accessible, responsive product experiences with a close-knit design and engineering team.'},
- {date:'2020 — 2022',kind:'THE FOUNDATIONS',title:'Web Developer',org:'Agency / Early career · Replace with details',description:'Learned to ship thoughtful work at pace, bring ideas to life and collaborate across disciplines.'},
+ {date:'2022 — 2024',kind:'PRODUCT ENGINEERING',title:'Frontend Engineer',org:'PixelForge Studio · Product Team',description:'Built accessible, responsive product experiences with a close-knit design and engineering team.'},
+ {date:'2020 — 2022',kind:'THE FOUNDATIONS',title:'Web Developer',org:'Northstar Digital · Creative Agency',description:'Learned to ship thoughtful work at pace, bring ideas to life and collaborate across disciplines.'},
  {date:'ALWAYS',kind:'SIDE QUESTS',title:'Curiosity, ongoing',org:'Experiments · Learning · Making',description:'Exploring realtime graphics, new interaction patterns and whatever rabbit hole feels interesting.'}
 ]

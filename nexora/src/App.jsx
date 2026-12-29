@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Search, 
   User, 
@@ -7,20 +7,79 @@ import {
   CheckSquare, 
   Droplet, 
   ArrowUpRight, 
-  Code, 
   Layers, 
   Send, 
   Sparkles, 
-  Clock, 
-  Compass, 
-  ExternalLink,
-  FolderGit2,
-  Cpu,
-  Mail,
-  Home,
-  AlertCircle
+  Cpu, 
+  Mail, 
+  Home, 
+  AlertCircle,
+  X,
+  Check,
+  SlidersHorizontal
 } from 'lucide-react';
 import './styles.css';
+
+const PROJECTS = [
+  {
+    id: '01',
+    name: 'Cosmic Studio 3D',
+    type: 'WebGL / Three.js · Interactive Canvas',
+    year: '2026',
+    role: 'Creative Engineering',
+    desc: 'Space-themed zero-gravity experience with dynamic spring physics, cratered 3D moon, and live particle thrust.',
+    longDesc: 'Built as a tactile 404 exploration stage blending a real-time Three.js starfield and moon mesh with SVG parallax clouds, thruster particles, and click-triggered gravitational shockwaves.',
+    metrics: '60 FPS target · Zero dependencies beyond Three.js & GSAP',
+    highlights: ['Live thruster flame & smoke particle emitter', 'Spring-damped astronaut recoil physics', 'Interactive mission control panels for studio info'],
+    tags: ['Three.js', 'GSAP', 'WebGL', 'Physics'],
+    repoUrl: 'https://github.com/vineetdsn/Portfolio-Landing-Templates/tree/main/cosmic-studio'
+  },
+  {
+    id: '02',
+    name: 'Alex Morgan Portfolio',
+    type: 'Creative Frontend · Interaction Design',
+    year: '2026',
+    role: 'Design & Development',
+    desc: 'Deep midnight-blue portfolio featuring mouse-tracking eye gaze physics and 3D parallax illustration.',
+    longDesc: 'A crisp single-file developer showcase balancing strong editorial typography, an animated owl illustration with cursor tracking, and fast static delivery.',
+    metrics: '100% static HTML/CSS/JS · Instant load',
+    highlights: ['Cursor-tracking SVG illustration rig', 'Scroll-revealed section choreography', 'Pre-filled mailto inquiry workflow'],
+    tags: ['Vanilla JS', 'SVG Art', 'Performance'],
+    repoUrl: 'https://github.com/vineetdsn/Portfolio-Landing-Templates/tree/main/alex-morgan'
+  },
+  {
+    id: '03',
+    name: 'Serein Platform',
+    type: 'Product Architecture · Design System',
+    year: '2025',
+    role: 'Lead UI Engineer',
+    desc: 'Mindful productivity app built with soft tactile neumorphic principles and distraction-free workspace.',
+    longDesc: 'A calm workspace focused on low cognitive load: modular tactile cards, keyboard-first task capture, consistent elevation tokens, and accessible contrast ratios.',
+    metrics: '42% fewer context switches · 24 reusable UI primitives',
+    highlights: ['Strict soft-shadow elevation token scale', 'Composable dashboard widget architecture', 'Focus timer and daily ritual summary'],
+    tags: ['React', 'Design Tokens', 'Tailwind'],
+    repoUrl: 'https://github.com/vineetdsn/Portfolio-Landing-Templates'
+  },
+  {
+    id: '04',
+    name: 'Blue Hour 3D',
+    type: 'Next.js 14 · Spatial Showroom',
+    year: '2026',
+    role: '3D Frontend Architecture',
+    desc: 'Procedural tech showroom with 5 dynamic Three.js scenes, GSAP camera animations, and smooth transitions.',
+    longDesc: 'An atmospheric showroom pairing React Three Fiber scenes with Web Audio tactile feedback, animated exploration drawers, and smooth camera transitions between disciplines.',
+    metrics: '5 procedural 3D scenes · Interactive audio feedback',
+    highlights: ['Procedural workstation & exploded hardware scenes', 'Slide-over directory drawer with projects, stack, and timeline', 'Adaptive lighting across scenes'],
+    tags: ['Next.js', 'R3F', 'TypeScript'],
+    repoUrl: 'https://github.com/vineetdsn/Portfolio-Landing-Templates/tree/main/blue-hour-3d'
+  }
+];
+
+const LAB_ITEMS = [
+  { id: 'glass', title: 'Raymarching Glass', desc: 'Interactive refraction lens and volumetric caustics responding to light angle.' },
+  { id: 'type', title: 'Kinetic Typography', desc: 'Live wave displacement typography mapped to frequency and amplitude controls.' },
+  { id: 'os', title: 'Neumorphic 3D OS', desc: 'Tactile surface depth playground shifting shadow direction and elevation live.' }
+];
 
 // Mini pebble mosaic SVG for thumbnail art
 function PebbleMosaic() {
@@ -74,6 +133,124 @@ function AnalogClock() {
   );
 }
 
+// Interactive Lab Experiment 1: Refraction Glass Lens Canvas
+function GlassLensDemo() {
+  const [angle, setAngle] = useState(40);
+  const rad = (angle * Math.PI) / 180;
+  const lx = 50 + Math.cos(rad) * 28;
+  const ly = 50 + Math.sin(rad) * 28;
+
+  return (
+    <div className="lab-demo-stage">
+      <div
+        className="lab-glass-stage"
+        style={{
+          '--lx': `${lx}%`,
+          '--ly': `${ly}%`,
+          '--caustic-rot': `${angle}deg`
+        }}
+      >
+        <div className="lab-glass-orb">
+          <div className="lab-glass-caustic" />
+          <div className="lab-glass-spec" />
+        </div>
+      </div>
+      <label className="lab-slider-label">
+        <span>Light angle: {angle}°</span>
+        <input
+          type="range"
+          min="0"
+          max="360"
+          value={angle}
+          onChange={(e) => setAngle(Number(e.target.value))}
+          className="lab-range"
+        />
+      </label>
+    </div>
+  );
+}
+
+// Interactive Lab Experiment 2: Kinetic Wave Typography
+function KineticTypeDemo() {
+  const [freq, setFreq] = useState(6);
+  const [tick, setTick] = useState(0);
+  const word = 'NEXORA';
+
+  useEffect(() => {
+    const id = setInterval(() => setTick((t) => t + 0.14), 45);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div className="lab-demo-stage">
+      <div className="lab-kinetic-stage" aria-live="off">
+        {word.split('').map((ch, idx) => {
+          const offset = Math.sin(tick * (freq / 4) + idx * 0.75) * 8;
+          const weight = Math.round(500 + (Math.cos(tick + idx * 0.7) + 1) * 150);
+          return (
+            <span
+              key={idx}
+              style={{
+                transform: `translateY(${offset.toFixed(1)}px)`,
+                fontWeight: weight
+              }}
+            >
+              {ch}
+            </span>
+          );
+        })}
+      </div>
+      <label className="lab-slider-label">
+        <span>Wave speed: {freq}x</span>
+        <input
+          type="range"
+          min="1"
+          max="12"
+          value={freq}
+          onChange={(e) => setFreq(Number(e.target.value))}
+          className="lab-range"
+        />
+      </label>
+    </div>
+  );
+}
+
+// Interactive Lab Experiment 3: Neumorphic 3D Depth Control
+function NeumorphicOsDemo() {
+  const [elevation, setElevation] = useState(8);
+  const [insetMode, setInsetMode] = useState(false);
+  const tileShadow = insetMode
+    ? `inset ${elevation}px ${elevation}px ${elevation * 2}px #d0d2d6, inset -${elevation}px -${elevation}px ${elevation * 2}px #ffffff`
+    : `${elevation}px ${elevation}px ${elevation * 2}px #d0d2d6, -${elevation}px -${elevation}px ${elevation * 2}px #ffffff`;
+
+  return (
+    <div className="lab-demo-stage">
+      <div className="lab-os-stage">
+        <button
+          type="button"
+          className="lab-os-tile"
+          style={{ boxShadow: tileShadow }}
+          onClick={() => setInsetMode((v) => !v)}
+        >
+          <SlidersHorizontal size={16} />
+          <span>{insetMode ? 'Pressed' : 'Raised'}</span>
+        </button>
+      </div>
+      <label className="lab-slider-label">
+        <span>Depth: {elevation}px (tap tile)</span>
+        <input
+          type="range"
+          min="3"
+          max="16"
+          value={elevation}
+          onChange={(e) => setElevation(Number(e.target.value))}
+          className="lab-range"
+        />
+      </label>
+    </div>
+  );
+}
+
 export default function App() {
   const getInitialPage = () => {
     if (typeof window !== 'undefined') {
@@ -89,10 +266,25 @@ export default function App() {
   const [slideIndex, setSlideIndex] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [searchQuery, setSearchQuery] = useState('');
-  
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [statusOpen, setStatusOpen] = useState(false);
+
+  // Lab notify form state
+  const [labEmail, setLabEmail] = useState('');
+  const [labSubscribed, setLabSubscribed] = useState(() => {
+    try {
+      return localStorage.getItem('nexora_lab_email') || '';
+    } catch {
+      return '';
+    }
+  });
+  const [labError, setLabError] = useState('');
+
   // Contact form state
   const [formSent, setFormSent] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+
+  const searchWrapRef = useRef(null);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -107,8 +299,31 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+        setStatusOpen(false);
+        setSearchQuery('');
+      }
+    };
+    const onClickOutside = (e) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target)) {
+        setSearchQuery('');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onClickOutside);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onClickOutside);
+    };
+  }, []);
+
   const navigateTo = (page) => {
     setActivePage(page);
+    setStatusOpen(false);
+    setSearchQuery('');
     if (page === 'home') {
       history.pushState(null, '', window.location.pathname);
     } else {
@@ -160,6 +375,56 @@ export default function App() {
     }, 4000);
   };
 
+  const handleLabSubscribe = (e) => {
+    e.preventDefault();
+    const cleaned = labEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) {
+      setLabError('Enter a valid email address.');
+      return;
+    }
+    setLabError('');
+    setLabSubscribed(cleaned);
+    setLabEmail('');
+    try {
+      localStorage.setItem('nexora_lab_email', cleaned);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const q = searchQuery.trim().toLowerCase();
+  const searchResults = q
+    ? [
+        ...PROJECTS.filter((p) =>
+          `${p.name} ${p.type} ${p.desc} ${p.tags.join(' ')}`.toLowerCase().includes(q)
+        ).map((p) => ({
+          kind: 'Project',
+          title: p.name,
+          meta: p.type,
+          action: () => {
+            navigateTo('work');
+            setSelectedProject(p);
+          }
+        })),
+        ...LAB_ITEMS.filter((l) =>
+          `${l.title} ${l.desc}`.toLowerCase().includes(q)
+        ).map((l) => ({
+          kind: 'Lab',
+          title: l.title,
+          meta: 'Interactive experiment',
+          action: () => navigateTo('lab')
+        })),
+        ...['Overview', 'Work', 'About', 'Lab', 'Contact']
+          .filter((name) => name.toLowerCase().includes(q))
+          .map((name) => ({
+            kind: 'Page',
+            title: name,
+            meta: 'Navigate section',
+            action: () => navigateTo(name === 'Overview' ? 'home' : name.toLowerCase())
+          }))
+      ].slice(0, 6)
+    : [];
+
   const currentSlide = portfolioSlides[slideIndex];
 
   return (
@@ -190,7 +455,7 @@ export default function App() {
                 { id: 'home', label: 'Overview' },
                 { id: 'work', label: 'Work' },
                 { id: 'about', label: 'About' },
-                { id: 'lab', label: 'Lab (Coming Soon)' },
+                { id: 'lab', label: 'Lab' },
                 { id: 'contact', label: 'Contact' },
                 { id: '404', label: '404' }
               ].map((item) => (
@@ -207,15 +472,39 @@ export default function App() {
 
           <div className="topbar-right">
             {/* Neumorphic Inset Search Bar */}
-            <div className="neu-search-pill">
-              <Search size={14} className="search-icon" />
-              <input 
-                type="text" 
-                placeholder="Search skills, projects..." 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search" 
-              />
+            <div className="neu-search-wrap" ref={searchWrapRef}>
+              <div className="neu-search-pill">
+                <Search size={14} className="search-icon" />
+                <input 
+                  type="text" 
+                  placeholder="Search skills, projects..." 
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search" 
+                />
+              </div>
+              {q && (
+                <div className="neu-search-dropdown" role="listbox" aria-label="Search results">
+                  {searchResults.length > 0 ? (
+                    searchResults.map((res, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        className="search-result-item"
+                        onClick={res.action}
+                      >
+                        <div>
+                          <strong>{res.title}</strong>
+                          <small>{res.meta}</small>
+                        </div>
+                        <span className="search-result-kind">{res.kind}</span>
+                      </button>
+                    ))
+                  ) : (
+                    <div className="search-empty">No matches for “{searchQuery}”</div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* User Profile Avatar Button */}
@@ -244,12 +533,38 @@ export default function App() {
                   <AnalogClock />
                 </div>
                 <div className="clock-right">
-                  <button className="neu-btn neu-circle-btn assistant-btn" aria-label="Status active">
-                    <span className="dot dot-red" />
-                    <span className="dot dot-blue" />
-                    <span className="dot dot-yellow" />
-                    <span className="dot dot-green" />
-                  </button>
+                  <div className="assistant-wrap">
+                    <button
+                      type="button"
+                      className={`neu-btn neu-circle-btn assistant-btn ${statusOpen ? 'active' : ''}`}
+                      aria-label="Toggle availability status"
+                      aria-expanded={statusOpen}
+                      onClick={() => setStatusOpen((prev) => !prev)}
+                      title="Availability details"
+                    >
+                      <span className="dot dot-red" />
+                      <span className="dot dot-blue" />
+                      <span className="dot dot-yellow" />
+                      <span className="dot dot-green" />
+                    </button>
+
+                    {statusOpen && (
+                      <div className="status-popover" role="dialog" aria-label="Studio availability">
+                        <div className="status-pop-head">
+                          <span className="status-live-dot" />
+                          <strong>Booking Q1 2026</strong>
+                        </div>
+                        <p>Open for 1 to 2 interactive web or 3D engineering engagements.</p>
+                        <button
+                          type="button"
+                          className="status-pop-link"
+                          onClick={() => navigateTo('contact')}
+                        >
+                          Start a conversation <ArrowUpRight size={12} />
+                        </button>
+                      </div>
+                    )}
+                  </div>
 
                   <div className="clock-date-group">
                     <span className="demo-label">Available Q1</span>
@@ -366,40 +681,32 @@ export default function App() {
             </div>
 
             <div className="projects-neu-grid">
-              {[
-                {
-                  id: '01',
-                  name: 'Cosmic Studio 3D',
-                  type: 'WebGL / Three.js · Interactive Canvas',
-                  desc: 'Space-themed zero-gravity experience with dynamic spring physics, cratered 3D moon, and live particle thrust.',
-                  tags: ['Three.js', 'GSAP', 'WebGL', 'Physics']
-                },
-                {
-                  id: '02',
-                  name: 'Alex Morgan Portfolio',
-                  type: 'Creative Frontend · Interaction Design',
-                  desc: 'Deep midnight-blue portfolio featuring mouse-tracking eye gaze physics and 3D parallax illustration.',
-                  tags: ['Vanilla JS', 'SVG Art', 'Performance']
-                },
-                {
-                  id: '03',
-                  name: 'Serein Platform',
-                  type: 'Product Architecture · Design System',
-                  desc: 'Mindful productivity app built with soft tactile neumorphic principles and distraction-free workspace.',
-                  tags: ['React', 'Design Tokens', 'Tailwind']
-                },
-                {
-                  id: '04',
-                  name: 'Blue Hour 3D',
-                  type: 'Next.js 14 · Spatial Showroom',
-                  desc: 'Procedural tech showroom with 5 dynamic Three.js scenes, GSAP camera animations, and smooth transitions.',
-                  tags: ['Next.js', 'R3F', 'TypeScript']
-                }
-              ].map((proj) => (
-                <div key={proj.id} className="neu-card project-card">
+              {PROJECTS.map((proj) => (
+                <div
+                  key={proj.id}
+                  className="neu-card project-card project-card-interactive"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedProject(proj)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedProject(proj);
+                    }
+                  }}
+                >
                   <div className="project-top">
                     <span className="project-num">{proj.id}</span>
-                    <button className="neu-btn neu-circle-btn project-link-icon" title="View details" aria-label={`View ${proj.name}`}>
+                    <button
+                      type="button"
+                      className="neu-btn neu-circle-btn project-link-icon"
+                      title="View details"
+                      aria-label={`View ${proj.name}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedProject(proj);
+                      }}
+                    >
                       <ArrowUpRight size={15} />
                     </button>
                   </div>
@@ -471,51 +778,82 @@ export default function App() {
         )}
 
         {/* ========================================================= */}
-        {/* PAGE 4: LAB / EXPERIMENTS (COMING SOON)                   */}
+        {/* PAGE 4: LAB / INTERACTIVE EXPERIMENTS                     */}
         {/* ========================================================= */}
         {activePage === 'lab' && (
           <div className="neu-subpage-view fade-in">
             <div className="neu-card lab-card">
               <div className="lab-badge-row">
-                <span className="section-badge pulse-badge">EXPERIMENTAL LAB · IN PROGRESS</span>
+                <span className="section-badge pulse-badge">EXPERIMENTAL LAB · LIVE SANDBOX</span>
               </div>
               <h2 className="lab-title">Creative Lab & Shaders</h2>
               <p className="lab-subtitle">
-                A playground for custom GLSL fragment shaders, physics simulations, spatial computing concepts, and tactile sound design.
+                Interactive studies in optical refraction, kinetic typography, and soft tactile elevation. Adjust each control below in real time.
               </p>
 
               <div className="lab-grid-preview">
                 <div className="lab-preview-item">
-                  <Cpu size={24} className="lab-icon" />
+                  <Cpu size={22} className="lab-icon" />
                   <h4>Raymarching Glass</h4>
-                  <p>Real-time refraction and volumetric caustic caustics.</p>
-                  <span className="lab-status">Brewing</span>
+                  <p>Real-time refraction lens and volumetric caustics.</p>
+                  <GlassLensDemo />
+                  <span className="lab-status lab-status-live">Live</span>
                 </div>
                 <div className="lab-preview-item">
-                  <Sparkles size={24} className="lab-icon" />
+                  <Sparkles size={22} className="lab-icon" />
                   <h4>Kinetic Typography</h4>
-                  <p>Variable font displacement mapped to audio frequency.</p>
-                  <span className="lab-status">In Review</span>
+                  <p>Variable weight wave displacement driven by speed.</p>
+                  <KineticTypeDemo />
+                  <span className="lab-status lab-status-live">Interactive</span>
                 </div>
                 <div className="lab-preview-item">
-                  <Layers size={24} className="lab-icon" />
+                  <Layers size={22} className="lab-icon" />
                   <h4>Neumorphic 3D OS</h4>
-                  <p>Full desktop workspace concept rendered with Three.js.</p>
-                  <span className="lab-status">Coming Soon</span>
+                  <p>Dynamic elevation and extruded vs pressed shadows.</p>
+                  <NeumorphicOsDemo />
+                  <span className="lab-status lab-status-live">Interactive</span>
                 </div>
               </div>
 
-              <div className="lab-notify-group">
-                <input 
-                  type="email" 
-                  placeholder="Enter email for lab drops..." 
-                  className="lab-input"
-                  aria-label="Email for notifications"
-                />
-                <button className="neu-btn neu-pill-btn notify-btn">
-                  Notify Me ↗
-                </button>
-              </div>
+              {labSubscribed ? (
+                <div className="lab-subscribed-box" role="status">
+                  <Check size={16} className="success-icon" />
+                  <span>Subscribed as <strong>{labSubscribed}</strong> — you’ll get new lab drops first.</span>
+                  <button
+                    type="button"
+                    className="lab-reset-link"
+                    onClick={() => {
+                      setLabSubscribed('');
+                      try {
+                        localStorage.removeItem('nexora_lab_email');
+                      } catch {
+                        // ignore
+                      }
+                    }}
+                  >
+                    Change
+                  </button>
+                </div>
+              ) : (
+                <form className="lab-notify-group" onSubmit={handleLabSubscribe} noValidate>
+                  <input 
+                    type="email" 
+                    placeholder="Enter email for lab drops..." 
+                    className="lab-input"
+                    aria-label="Email for notifications"
+                    value={labEmail}
+                    onChange={(e) => {
+                      setLabEmail(e.target.value);
+                      if (labError) setLabError('');
+                    }}
+                    required
+                  />
+                  <button type="submit" className="neu-btn neu-pill-btn notify-btn">
+                    Notify Me ↗
+                  </button>
+                </form>
+              )}
+              {labError && <p className="lab-error-text" role="alert">{labError}</p>}
             </div>
           </div>
         )}
@@ -632,6 +970,70 @@ export default function App() {
         )}
 
       </div>
+
+      {/* Project Detail Modal */}
+      {selectedProject && (
+        <div
+          className="neu-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="proj-modal-title"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div className="neu-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="neu-modal-head">
+              <div>
+                <span className="section-badge">{selectedProject.id} · {selectedProject.year} · {selectedProject.role}</span>
+                <h3 id="proj-modal-title" className="neu-modal-title">{selectedProject.name}</h3>
+              </div>
+              <button
+                type="button"
+                className="neu-btn neu-circle-btn"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project details"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <p className="neu-modal-category">{selectedProject.type}</p>
+            <p className="neu-modal-desc">{selectedProject.longDesc}</p>
+            <div className="neu-modal-metrics">{selectedProject.metrics}</div>
+            <ul className="neu-modal-highlights">
+              {selectedProject.highlights.map((h, i) => (
+                <li key={i}>
+                  <Check size={14} className="success-icon" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="project-tags" style={{ marginBottom: 20 }}>
+              {selectedProject.tags.map((t) => (
+                <span key={t} className="neu-tag">{t}</span>
+              ))}
+            </div>
+            <div className="neu-modal-actions">
+              <a
+                href={selectedProject.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="neu-btn neu-pill-btn"
+              >
+                View Source <ArrowUpRight size={14} />
+              </a>
+              <button
+                type="button"
+                className="neu-btn neu-pill-btn secondary-btn"
+                onClick={() => {
+                  setSelectedProject(null);
+                  navigateTo('contact');
+                }}
+              >
+                Inquire Similar Project
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Bottom Editorial Caption */}
       <footer className="canvas-footer">
