@@ -88,7 +88,6 @@ body{background:#111218}
   z-index: 0;
 }
 
-
 .sound-toggle-btn {
   width: 32px;
   height: 32px;
@@ -517,4 +516,47 @@ body{background:#111218}
 
 .drawer-explore-close-btn:hover {
   background: rgba(255, 255, 255, 0.16);
+}
+
+
+/* Dock layout polish — prevent clipping and overlap with stage-index */
+.control-dock {
+  max-width: calc(100% - 32px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 5px 6px;
+  gap: 2px;
+}
+
+.control-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-categories {
+  gap: 2px;
+}
+
+.dock-categories button,
+.view-toggle {
+  padding: 0 9px;
+  gap: 5px;
+  font-size: 9px;
+}
+
+.dock-arrow {
+  padding: 0 7px;
+}
+
+@media (max-width: 1460px) {
+  .stage-index {
+    display: none;
+  }
+  .dock-categories button,
+  .view-toggle {
+    padding: 0 7px;
+    font-size: 8.5px;
+  }
+  .dock-divider {
+    margin: 0 2px;
+  }
 }
