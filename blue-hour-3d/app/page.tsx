@@ -109,7 +109,6 @@ export default function Home() {
   const [connect, setConnect] = useState(false)
   const [exploreOpen, setExploreOpen] = useState(false)
   const [audioActive, setAudioActive] = useState(true)
-  const [coords, setCoords] = useState({ x: 0, y: 0 })
   const reduced = useReducedMotion()
 
   const current = useMemo(
@@ -159,14 +158,6 @@ export default function Home() {
     const isNowOn = sound.toggle()
     setAudioActive(isNowOn)
     if (isNowOn) sound.click(800)
-  }
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const { clientX, clientY, currentTarget } = e
-    const rect = currentTarget.getBoundingClientRect()
-    const x = Math.round(((clientX - rect.left) / rect.width - 0.5) * 100)
-    const y = Math.round(((clientY - rect.top) / rect.height - 0.5) * 100)
-    setCoords({ x, y })
   }
 
   return (
@@ -246,7 +237,6 @@ export default function Home() {
           <section 
             className="visual-stage" 
             aria-label={`${current.title} 3D showcase`}
-            onMouseMove={handleMouseMove}
           >
             {/* Atmospheric Depth Aura behind 3D elements */}
             <div className="stage-depth-glow" />
@@ -257,9 +247,6 @@ export default function Home() {
             {/* Stage HUD Top Meta */}
             <div className="stage-meta">
               <span>VINEET / 3D SPATIAL SHOWROOM</span>
-              <span className="stage-hud-coords">
-                COORDS: X[{coords.x}] Y[{coords.y}] · 60FPS
-              </span>
               <span>COLLECTION&nbsp; {current.number} — 05</span>
             </div>
 

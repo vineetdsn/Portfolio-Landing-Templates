@@ -88,16 +88,6 @@ body{background:#111218}
   z-index: 0;
 }
 
-.stage-hud-coords {
-  color: #70d8af;
-  font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  background: rgba(16, 185, 129, 0.08);
-  padding: 3px 8px;
-  border-radius: 4px;
-  border: 1px solid rgba(16, 185, 129, 0.2);
-}
 
 .sound-toggle-btn {
   width: 32px;
