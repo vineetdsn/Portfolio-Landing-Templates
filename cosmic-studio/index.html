@@ -550,8 +550,56 @@
         </linearGradient>
         <linearGradient id="suitBlue" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#55cbf9"/>
-          <stop offset="100%" stop-color="#219cd1"/>
+          <stop offset="100%" stop-color="#1b7ea8"/>
         </linearGradient>
+        <!-- Unified Cosmic-Studio Palette Gradients (matches Moon, Rocket & Nebula) -->
+        <linearGradient id="suitLit" x1="0.8" y1="0" x2="0.1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="68%" stop-color="#edf1fb"/>
+          <stop offset="100%" stop-color="#c9d5ee"/>
+        </linearGradient>
+        <linearGradient id="suitShade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#dce4f5"/>
+          <stop offset="100%" stop-color="#9fb0d6"/>
+        </linearGradient>
+        <linearGradient id="cosmicVisor" x1="0.1" y1="0.05" x2="0.9" y2="0.95">
+          <stop offset="0%" stop-color="#273a7a"/>
+          <stop offset="48%" stop-color="#111a42"/>
+          <stop offset="100%" stop-color="#070c22"/>
+        </linearGradient>
+        <linearGradient id="satSolar" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#5d3fa3"/>
+          <stop offset="55%" stop-color="#3a2773"/>
+          <stop offset="100%" stop-color="#21184c"/>
+        </linearGradient>
+        <linearGradient id="satSheen" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#e9ddff" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="satBodyTop" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#dde5f7"/>
+        </linearGradient>
+        <linearGradient id="satBodySide" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c8d4ee"/>
+          <stop offset="100%" stop-color="#9aaad1"/>
+        </linearGradient>
+        <linearGradient id="dishGrad" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="70%" stop-color="#dbe3f5"/>
+          <stop offset="100%" stop-color="#a8b6d9"/>
+        </linearGradient>
+        <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <pattern id="solarCells" width="13" height="10" patternUnits="userSpaceOnUse">
+          <rect width="13" height="10" fill="none" stroke="#c4b5fd" stroke-opacity="0.28" stroke-width="0.6"/>
+        </pattern>
       </defs>
 
       <!-- ========================================== -->
@@ -683,124 +731,137 @@
       </g>
 
       <!-- ========================================== -->
-      <!-- DYNAMIC SPRING-PHYSICS TETHER CABLE        -->
+      <!-- DYNAMIC SOFT BRAIDED TETHER                -->
       <!-- ========================================== -->
-      <path id="tether-path" d="" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity="0.95"/>
+      <path id="tether-shadow" d="" fill="none" stroke="#080d2d" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+      <path id="tether-path" d="" fill="none" stroke="#e9e4ff" stroke-width="2" stroke-linecap="round" opacity="0.88"/>
+      <path id="tether-core" d="" fill="none" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round" opacity="0.65"/>
 
       <!-- ========================================== -->
-      <!-- SATELLITE (Mid-Lower Right)                -->
+      <!-- SATELLITE (Unified White / Violet / Coral) -->
       <!-- ========================================== -->
-      <g id="satellite-group" transform="translate(805, 455) rotate(-38)">
-        <rect x="-44" y="-13" width="28" height="26" rx="2" fill="#84327e" stroke="#ffffff" stroke-width="1.2"/>
-        <line x1="-30" y1="-13" x2="-30" y2="13" stroke="#e9c8f0" stroke-width="1"/>
-        <line x1="-44" y1="-4" x2="-16" y2="-4" stroke="#e9c8f0" stroke-width="0.8"/>
-        <line x1="-44" y1="5" x2="-16" y2="5" stroke="#e9c8f0" stroke-width="0.8"/>
-        <rect x="16" y="-13" width="28" height="26" rx="2" fill="#84327e" stroke="#ffffff" stroke-width="1.2"/>
-        <line x1="30" y1="-13" x2="30" y2="13" stroke="#e9c8f0" stroke-width="1"/>
-        <line x1="16" y1="-4" x2="44" y2="-4" stroke="#e9c8f0" stroke-width="0.8"/>
-        <line x1="16" y1="5" x2="44" y2="5" stroke="#e9c8f0" stroke-width="0.8"/>
-        <rect x="-16" y="-2" width="32" height="4" fill="#a4adbe"/>
-        <rect x="-11" y="-11" width="22" height="22" rx="4" fill="#ffffff" stroke="#ced5e5" stroke-width="1"/>
-        <rect x="-8" y="-7" width="16" height="14" rx="2" fill="#eef2f9"/>
-        <path d="M0 -11 L-6 -22 L6 -22 Z" fill="#eb4960"/>
-        <circle cx="0" cy="-22" r="2.5" fill="#ffffff"/>
+      <g id="satellite-group" transform="translate(860, 475) rotate(-24)">
+        <!-- Left Wing Strut & Sleek Angled Solar Panel -->
+        <line x1="-18" y1="0" x2="-30" y2="0" stroke="#b9c6e4" stroke-width="3.2" stroke-linecap="round"/>
+        <g transform="translate(-30, 0) skewY(6)">
+          <rect x="-58" y="-17" width="58" height="34" rx="3" fill="#18123b" opacity="0.7" transform="translate(0, 2.5)"/>
+          <rect x="-58" y="-18" width="58" height="34" rx="3" fill="url(#satSolar)" stroke="#dde5f7" stroke-width="1.3"/>
+          <rect x="-56" y="-16" width="54" height="30" rx="2" fill="url(#solarCells)"/>
+          <line x1="-29" y1="-17" x2="-29" y2="15" stroke="#c4b5fd" stroke-opacity="0.45" stroke-width="1"/>
+          <polygon points="-56,-16 -24,-16 -40,14 -56,14" fill="url(#satSheen)"/>
+        </g>
+
+        <!-- Right Wing Strut & Sleek Angled Solar Panel -->
+        <line x1="18" y1="0" x2="30" y2="0" stroke="#b9c6e4" stroke-width="3.2" stroke-linecap="round"/>
+        <g transform="translate(30, 0) skewY(-6)">
+          <rect x="0" y="-17" width="58" height="34" rx="3" fill="#18123b" opacity="0.7" transform="translate(0, 2.5)"/>
+          <rect x="0" y="-18" width="58" height="34" rx="3" fill="url(#satSolar)" stroke="#dde5f7" stroke-width="1.3"/>
+          <rect x="2" y="-16" width="54" height="30" rx="2" fill="url(#solarCells)"/>
+          <line x1="29" y1="-17" x2="29" y2="15" stroke="#c4b5fd" stroke-opacity="0.45" stroke-width="1"/>
+          <polygon points="4,-16 34,-16 18,14 2,14" fill="url(#satSheen)"/>
+        </g>
+
+        <!-- Minimal Parabolic Dish Antenna (Top) -->
+        <g transform="translate(0, -17)">
+          <rect x="-2.2" y="-9" width="4.4" height="10" rx="1" fill="#b9c6e4"/>
+          <ellipse cx="0" cy="-11" rx="14" ry="6.2" fill="url(#dishGrad)"/>
+          <ellipse cx="0" cy="-11.5" rx="10.5" ry="4.2" fill="#e9effb"/>
+          <line x1="-8" y1="-11" x2="0" y2="-22" stroke="#9aaad1" stroke-width="0.9"/>
+          <line x1="8" y1="-11" x2="0" y2="-22" stroke="#9aaad1" stroke-width="0.9"/>
+          <circle cx="0" cy="-22.5" r="2.2" fill="#f04d5c" filter="url(#softGlow)"/>
+        </g>
+
+        <!-- Clean 3D-Shaded White & Lavender Spacecraft Bus -->
+        <rect x="-18" y="-17" width="36" height="35" rx="6" fill="url(#satBodySide)"/>
+        <rect x="-18" y="-17" width="31" height="31" rx="6" fill="url(#satBodyTop)"/>
+        <!-- Subtle Coral Accent Band (ties to Rocket!) -->
+        <rect x="-18" y="-5" width="36" height="4" fill="#f04d5c" opacity="0.88"/>
+        <!-- Front Sensor Window -->
+        <rect x="-9" y="2" width="14" height="9" rx="2.5" fill="#18224f"/>
+        <circle cx="-2" cy="6.5" r="2.8" fill="#55cbf9"/>
+        <circle cx="-3" cy="5.5" r="1" fill="#e0f2fe"/>
+
+        <!-- Bottom Tether Collar (exact anchor: local 0, 22) -->
+        <rect x="-6" y="17" width="12" height="3.5" rx="1.5" fill="#b9c6e4"/>
+        <circle cx="0" cy="22" r="2.8" fill="none" stroke="#e9e4ff" stroke-width="1.6"/>
       </g>
 
       <!-- ========================================== -->
-      <!-- FLOATING ASTRONAUT (Exact Reference Redesign)-->
+      <!-- FLOATING ASTRONAUT (Clean 3/4 Zero-G Pose) -->
       <!-- ========================================== -->
-      <g id="astronaut-group" transform="translate(280, 520) rotate(18)">
-        <!-- Oxygen Backpack / PLSS Unit -->
-        <g id="astro-backpack">
-          <rect x="-30" y="-34" width="20" height="50" rx="8" fill="#d2d9e8" stroke="#ffffff" stroke-width="2"/>
-          <rect x="-34" y="-26" width="6" height="32" rx="3" fill="#a4b0c6"/>
-          <!-- Dual Oxygen Tank Caps -->
-          <circle cx="-25" cy="-34" r="3.5" fill="#586582"/>
-          <circle cx="-15" cy="-34" r="3.5" fill="#586582"/>
-        </g>
-
-        <!-- Left Arm (Reaching in Zero-G) -->
-        <g id="astro-arm-left">
-          <!-- Upper Arm & Forearm -->
-          <path d="M-8 -16 C-24 -12 -36 0 -44 14 C-40 18 -32 20 -26 14 C-20 6 -12 -4 0 -8 Z" fill="#ffffff"/>
-          <path d="M-8 -16 C-24 -12 -36 0 -44 14 C-42 16 -36 17 -32 14 C-24 6 -14 -4 0 -8 Z" fill="#d5deec" opacity="0.75"/>
-          <!-- Cyan Wrist Cuff Band -->
-          <path d="M-42 11 L-34 19 L-30 16 L-38 8 Z" fill="url(#suitBlue)"/>
-          <!-- Mitten Glove -->
-          <circle cx="-42" cy="18" r="9" fill="#ffffff" stroke="#ced7ea" stroke-width="1.2"/>
-          <path d="M-48 16 C-52 20 -44 26 -40 22" fill="#ffffff"/>
-        </g>
-
-        <!-- Torso & Suit -->
-        <g id="astro-torso">
-          <!-- Main Chunky White Torso -->
-          <path d="M-18 -20 C14 -24 26 -8 26 14 C26 30 -2 36 -18 26 C-24 10 -22 -4 -18 -20 Z" fill="#ffffff"/>
-          <!-- Torso 3D Shading -->
-          <path d="M0 -22 C14 -24 26 -8 26 14 C26 30 10 34 2 28 C14 20 18 2 0 -22 Z" fill="#dde5f4" opacity="0.85"/>
-          <!-- Neck Collar Ring -->
-          <path d="M-18 -22 C-10 -28 10 -28 20 -20 C14 -16 -12 -16 -18 -22 Z" fill="#ced6e5"/>
-        </g>
-
-        <!-- Chest Control Panel Terminal -->
-        <g id="astro-chestpack" transform="translate(2, 2)">
-          <!-- Base console unit -->
-          <rect x="-8" y="-12" width="24" height="20" rx="4" fill="#edf2fa" stroke="#b4c0d6" stroke-width="1.5"/>
-          <!-- Cyan Screen -->
-          <rect x="-4" y="-9" width="16" height="7" rx="2" fill="#22d3ee" stroke="#0891b2" stroke-width="0.8"/>
-          <line x1="-2" y1="-5.5" x2="8" y2="-5.5" stroke="#ffffff" stroke-width="1" opacity="0.8"/>
-          <!-- Color Status LEDs -->
-          <circle cx="-3" cy="2.5" r="1.8" fill="#ef4444"/>
-          <circle cx="4" cy="2.5" r="1.8" fill="#eab308"/>
-          <circle cx="11" cy="2.5" r="1.8" fill="#22c55e"/>
-          <!-- Umbilical Cable Socket Port -->
-          <circle cx="12" cy="7" r="2.8" fill="#1e293b"/>
-          <circle cx="12" cy="7" r="1.6" fill="#0284c7"/>
-        </g>
-
-        <!-- Back Leg (Floating Backwards) -->
+      <g id="astronaut-group" transform="translate(290, 495) rotate(-10)">
+        <!-- Back Leg (Gracefully Relaxed & Trailing) -->
         <g id="astro-leg-back">
-          <path d="M-16 18 C-24 38 -36 50 -44 62 L-30 68 C-20 54 -10 38 -4 24 Z" fill="#d8e1f0"/>
-          <!-- Chunky Boot -->
-          <path d="M-46 58 C-52 64 -46 76 -32 72 L-28 66 Z" fill="#ffffff" stroke="#c0ccdf" stroke-width="1.2"/>
-          <!-- Bright Cyan Sole -->
-          <path d="M-50 67 C-46 76 -34 76 -28 70" stroke="url(#suitBlue)" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M-12 22 C-24 34 -36 46 -46 56 C-42 63 -34 66 -28 60 C-18 50 -6 38 4 26 Z" fill="url(#suitShade)"/>
+          <path d="M-47 54 C-54 59 -52 69 -43 72 C-36 74 -28 68 -28 60 Z" fill="url(#suitLit)"/>
+          <path d="M-50 66 C-45 73 -35 73 -29 66" stroke="#55cbf9" stroke-width="3.2" fill="none" stroke-linecap="round"/>
         </g>
 
-        <!-- Front Leg (Floating with Bent Knee) -->
+        <!-- Back Arm (Relaxed Slightly Behind Torso) -->
+        <g id="astro-arm-left">
+          <path d="M-16 -10 C-30 -4 -40 8 -44 20 C-40 24 -32 24 -28 19 C-23 10 -15 2 -6 -2 Z" fill="url(#suitShade)"/>
+          <circle cx="-39" cy="24" r="7.5" fill="url(#suitLit)"/>
+          <path d="M-42 15 L-31 19" stroke="#55cbf9" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Smooth Rounded PLSS Backpack (tucked cleanly behind shoulders) -->
+        <g id="astro-backpack">
+          <rect x="-32" y="-22" width="22" height="44" rx="9" fill="url(#suitShade)"/>
+          <rect x="-32" y="-22" width="16" height="40" rx="8" fill="#eaf0fc" opacity="0.55"/>
+          <line x1="-22" y1="-22" x2="-26" y2="-44" stroke="#dde5f7" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="-26.3" cy="-44.5" r="2.2" fill="#f04d5c" filter="url(#softGlow)"/>
+        </g>
+
+        <!-- Main Pill-Shaped Smooth Torso (clean 3/4 drift facing right) -->
+        <g id="astro-torso">
+          <path d="M-16 -18 C-14 -26 14 -26 19 -14 C23 -2 22 14 18 26 C8 32 -10 32 -16 24 C-20 10 -20 -4 -16 -18 Z" fill="url(#suitLit)"/>
+          <!-- Soft Shadow Side -->
+          <path d="M-16 -18 C-8 -22 -2 -10 -4 26 C-10 29 -14 27 -16 24 C-20 10 -20 -4 -16 -18 Z" fill="#c7d3ec" opacity="0.65"/>
+          <!-- Clean Collar Ring -->
+          <ellipse cx="2" cy="-20" rx="17" ry="5.5" fill="#c7d3ec"/>
+          <!-- Clean Subtle Waist Seam -->
+          <path d="M-16 14 C-4 19 10 19 19 14" fill="none" stroke="#9aaad1" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <!-- Minimal Coral Mission Stripe on Shoulder -->
+          <path d="M13 -19 L19 -12 L15 -9 L9 -16 Z" fill="#f04d5c"/>
+        </g>
+
+        <!-- Minimal Chest Pack (matches Rocket simplicity) -->
+        <g id="astro-chestpack" transform="translate(6, -1)">
+          <rect x="-8" y="-9" width="17" height="14" rx="4" fill="#e5ecfa" stroke="#c3d0e8" stroke-width="1"/>
+          <rect x="-5" y="-6" width="11" height="5" rx="2" fill="#18224f"/>
+          <rect x="-3.5" y="-4.5" width="5" height="2" rx="1" fill="#55cbf9"/>
+          <circle cx="-3.5" cy="2" r="1.4" fill="#f04d5c"/>
+          <circle cx="1.5" cy="2" r="1.4" fill="#55cbf9"/>
+        </g>
+
+        <!-- Front Leg (Gently Bent Knee Zero-G Tuck) -->
         <g id="astro-leg-front">
-          <path d="M4 22 C8 42 4 58 -2 70 L14 74 C22 58 22 40 18 24 Z" fill="#ffffff"/>
-          <path d="M12 24 C16 40 16 58 10 72 L14 74 C22 58 22 40 18 24 Z" fill="#dde5f4" opacity="0.8"/>
-          <!-- Knee Patch Seam -->
-          <ellipse cx="6" cy="46" rx="6" ry="4" fill="#eef2f9" stroke="#b8c6dc" stroke-width="1"/>
-          <!-- Chunky Boot -->
-          <path d="M-4 66 C-8 74 2 82 14 76 L16 70 Z" fill="#ffffff" stroke="#c0ccdf" stroke-width="1.2"/>
-          <!-- Bright Cyan Sole -->
-          <path d="M-6 76 C2 83 14 82 16 73" stroke="url(#suitBlue)" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M0 24 C14 34 22 46 16 58 L28 66 C38 49 32 32 18 20 Z" fill="url(#suitLit)"/>
+          <path d="M2 24 C10 34 14 46 12 56 L18 59 C22 46 16 32 6 22 Z" fill="#c7d3ec" opacity="0.45"/>
+          <path d="M14 57 C6 61 5 72 13 76 C21 80 30 74 29 65 Z" fill="url(#suitLit)"/>
+          <path d="M8 70 C13 78 24 78 28 70" stroke="#55cbf9" stroke-width="3.2" fill="none" stroke-linecap="round"/>
         </g>
 
-        <!-- Helmet & Glossy Visor -->
+        <!-- Large Serene Rounded Helmet & Deep Cosmic Visor -->
         <g id="astro-head">
-          <!-- Round White Helmet Sphere -->
-          <circle cx="4" cy="-38" r="27" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-          <!-- Helmet 3D Shadow -->
-          <path d="M18 -52 C28 -40 28 -20 18 -15 C28 -22 30 -44 18 -52 Z" fill="#cbd5e1" opacity="0.6"/>
-          <!-- Deep Glossy Visor -->
-          <ellipse cx="6" cy="-37" rx="19" ry="17" fill="url(#visorGrad)"/>
-          <ellipse cx="6" cy="-37" rx="19" ry="17" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.65"/>
-          <!-- Visor Curved White Specular Shine -->
-          <path id="visor-glare" d="M-7 -46 C4 -50 18 -42 18 -42 C15 -37 3 -42 -7 -46 Z" fill="#ffffff" opacity="0.85"/>
-          <circle cx="17" cy="-33" r="1.8" fill="#ffffff" opacity="0.85"/>
+          <circle cx="4" cy="-40" r="24" fill="url(#suitLit)"/>
+          <!-- Soft Bottom-Left Violet/Lavender Rim Shadow -->
+          <path d="M-16 -52 C-22 -36 -14 -18 4 -16 C-8 -22 -14 -38 -10 -52 Z" fill="#b7c6e6" opacity="0.6"/>
+          <!-- Clean Large Glossy Visor angled toward Moon/404 -->
+          <ellipse cx="10" cy="-40" rx="16.5" ry="15" fill="url(#cosmicVisor)"/>
+          <ellipse cx="10" cy="-40" rx="16.5" ry="15" fill="none" stroke="#8ad9ff" stroke-width="1" opacity="0.45"/>
+          <!-- Soft Curved Reflection Glare -->
+          <path id="visor-glare" d="M-1 -47 C6 -52 16 -49 20 -43 C14 -46 5 -47 -1 -47 Z" fill="#ffffff" opacity="0.82"/>
+          <circle cx="17" cy="-34" r="2" fill="#ffffff" opacity="0.72"/>
         </g>
 
-        <!-- Right Arm (Floating Foreward) -->
+        <!-- Front Arm (Gracefully Bent Reaching Toward Tether) -->
         <g id="astro-arm-right">
-          <path d="M14 -10 C30 -4 42 6 48 18 C44 24 36 24 30 18 C22 10 14 0 6 -4 Z" fill="#ffffff"/>
-          <path d="M14 -10 C30 -4 42 6 48 18 C46 20 40 22 36 18 C26 10 18 0 8 -4 Z" fill="#dde5f4" opacity="0.75"/>
-          <!-- Cyan Wrist Cuff Band -->
-          <path d="M36 14 L44 20 L48 16 L40 10 Z" fill="url(#suitBlue)"/>
-          <!-- Mitten Glove -->
-          <circle cx="44" cy="22" r="9" fill="#ffffff" stroke="#ced7ea" stroke-width="1.2"/>
-          <path d="M38 24 C42 30 50 26 48 20" fill="#ffffff"/>
+          <path d="M14 -10 C26 -8 34 0 38 10 L26 15 C22 7 16 2 8 -2 Z" fill="url(#suitLit)"/>
+          <path d="M26 12 L37 7" stroke="#55cbf9" stroke-width="3" stroke-linecap="round"/>
+          <!-- Rounded Glove Holding Tether Loop (exact anchor: local 36, 13) -->
+          <circle cx="35" cy="13" r="8" fill="url(#suitLit)"/>
+          <circle cx="37" cy="13" r="2.2" fill="#18224f"/>
         </g>
       </g>
     </svg>
@@ -1196,9 +1257,9 @@
         // ASTRONAUT ZERO-G MOMENTUM SIMULATION
         // ==========================================
         // Gravity attraction towards mouse with soft inertia
-        const targetAstroX = 280 + targetX * 36;
-        const targetAstroY = 520 + Math.sin(time) * 14 - targetY * 26;
-        const targetAstroRot = 18 + Math.sin(time * 0.8) * 5 + targetX * 12 + mouseVelX * 40;
+        const targetAstroX = 290 + targetX * 36;
+        const targetAstroY = 495 + Math.sin(time) * 14 - targetY * 26;
+        const targetAstroRot = -10 + Math.sin(time * 0.8) * 5 + targetX * 10 + mouseVelX * 36;
 
         // Spring acceleration
         const ax = (targetAstroX - astroPhysics.x) * 0.045;
@@ -1233,9 +1294,9 @@
         }
 
         // Satellite smooth orbital drift
-        const satBaseX = 805 - targetX * 16;
-        const satBaseY = 455 + Math.cos(time * 0.85) * 9 + targetY * 14;
-        const satRot = -38 + Math.cos(time * 0.65) * 3.5;
+        const satBaseX = 860 - targetX * 16;
+        const satBaseY = 475 + Math.cos(time * 0.85) * 9 + targetY * 14;
+        const satRot = -24 + Math.cos(time * 0.65) * 3.5;
         if (satellite) {
           satellite.setAttribute('transform', `translate(${satBaseX}, ${satBaseY}) rotate(${satRot})`);
         }
@@ -1260,24 +1321,31 @@
         updateParticles();
 
         // ==========================================
-        // DYNAMIC ROPE/TETHER TENSION PHYSICS
+        // EXACTLY ANCHORED TETHER PHYSICS
         // ==========================================
-        const startX = astroPhysics.x + 65;
-        const startY = astroPhysics.y - 5;
-        const endX = satBaseX - 15;
-        const endY = satBaseY + 25;
+        const aRad = astroPhysics.rot * Math.PI / 180;
+        const sRad = satRot * Math.PI / 180;
+        // Astronaut local glove tether loop anchor: (37, 13)
+        const startX = astroPhysics.x + (37 * Math.cos(aRad) - 13 * Math.sin(aRad));
+        const startY = astroPhysics.y + (37 * Math.sin(aRad) + 13 * Math.cos(aRad));
+        // Satellite local bottom docking collar anchor: (0, 22)
+        const endX = satBaseX + (0 * Math.cos(sRad) - 22 * Math.sin(sRad));
+        const endY = satBaseY + (0 * Math.sin(sRad) + 22 * Math.cos(sRad));
 
         // Cable reacts dynamically to astronaut velocity (tension wave)
         astroPhysics.tensionWave += (astroPhysics.vy * 4 - astroPhysics.tensionWave) * 0.08;
 
-        const ctrl1X = startX + 130 + Math.sin(time * 1.2) * 18 - astroPhysics.vx * 3;
-        const ctrl1Y = startY + 115 + Math.cos(time * 1.0) * 16 + astroPhysics.tensionWave;
-        const ctrl2X = endX - 85 + Math.cos(time * 1.1) * 18;
-        const ctrl2Y = endY + 140 + Math.sin(time * 1.3) * 16;
+        const ctrl1X = startX + 125 + Math.sin(time * 1.2) * 14 - astroPhysics.vx * 2.5;
+        const ctrl1Y = startY + 95 + Math.cos(time * 1.0) * 14 + astroPhysics.tensionWave;
+        const ctrl2X = endX - 110 + Math.cos(time * 1.1) * 14;
+        const ctrl2Y = endY + 120 + Math.sin(time * 1.3) * 14;
 
-        if (tetherPath) {
-          tetherPath.setAttribute('d', `M ${startX} ${startY} C ${ctrl1X} ${ctrl1Y}, ${ctrl2X} ${ctrl2Y}, ${endX} ${endY}`);
-        }
+        const dStr = `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${ctrl1X.toFixed(1)} ${ctrl1Y.toFixed(1)}, ${ctrl2X.toFixed(1)} ${ctrl2Y.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+        const tetherShadow = document.getElementById('tether-shadow');
+        const tetherCore = document.getElementById('tether-core');
+        if (tetherShadow) tetherShadow.setAttribute('d', dStr);
+        if (tetherPath) tetherPath.setAttribute('d', dStr);
+        if (tetherCore) tetherCore.setAttribute('d', dStr);
 
         // Three.js Render
         renderer.render(scene, camera);
