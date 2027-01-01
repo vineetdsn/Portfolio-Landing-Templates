@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume — Alex Morgan | Frontend Developer</title>
+  <style>
+    :root {
+      --bg: #070d1f;
+      --surface: #0e1834;
+      --surface-2: rgba(255, 255, 255, 0.04);
+      --border: rgba(148, 179, 255, 0.18);
+      --text: #eef3ff;
+      --muted: #9eb0d6;
+      --accent: #68d8ff;
+      --accent-2: #8c7bff;
+      --ok: #56e3bb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(88, 128, 255, 0.2), transparent 44%),
+        radial-gradient(ellipse at 88% 85%, rgba(140, 123, 255, 0.16), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 18px 48px;
+      min-height: 100vh;
+    }
+
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(148, 179, 255, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, #52c7ff, #7c6eff);
+      color: #071024;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(120deg, #74d4ff, #9488ff);
+    }
+
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(16, 26, 56, 0.92), rgba(10, 17, 38, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 44px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .name {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .role {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ok);
+    }
+
+    .status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 10px var(--ok);
+    }
+
+    .contact-list {
+      list-style: none;
+      text-align: right;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-list a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(148, 179, 255, 0.35);
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    section {
+      margin-top: 26px;
+    }
+
+    .sec-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .summary {
+      font-size: 14px;
+      color: #d6e2fc;
+      max-width: 70ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .entry {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid rgba(148, 179, 255, 0.12);
+      margin-bottom: 12px;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .entry-head h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .entry-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-sub {
+      font-size: 12.5px;
+      color: #8eb5ff;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .entry p, .entry li {
+      font-size: 13px;
+      color: #c5d4f5;
+    }
+
+    .entry ul {
+      padding-left: 18px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(104, 216, 255, 0.1);
+      border: 1px solid rgba(104, 216, 255, 0.25);
+      color: #d7efff;
+    }
+
+    .note {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 680px) {
+      .sheet { padding: 24px 20px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .contact-list { text-align: left; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0;
+      }
+      .toolbar { display: none !important; }
+      .sheet {
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0;
+        padding: 24px 28px;
+        max-width: none;
+      }
+      .name, .entry-head h3, .contact-list a { color: #0f172a !important; }
+      .role, .sec-title { color: #1d4ed8 !important; }
+      .entry-sub { color: #334155 !important; }
+      .summary, .entry p, .entry li, .contact-list, .entry-date, .note { color: #374151 !important; }
+      .entry {
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        break-inside: avoid;
+      }
+      .tag {
+        background: #eff6ff !important;
+        border-color: #bfdbfe !important;
+        color: #1e3a8a !important;
+      }
+      .status i { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html">← Back to Portfolio</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn" href="mailto:hello@alexmorgan.dev?subject=Resume%20Inquiry">Email Alex ↗</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet" aria-label="Alex Morgan Resume">
+    <header class="header">
+      <div>
+        <h1 class="name">Alex Morgan</h1>
+        <div class="role">Frontend Developer &amp; Creative Technologist</div>
+        <div class="status"><i></i> Available for opportunities</div>
+      </div>
+      <ul class="contact-list">
+        <li><a href="mailto:hello@alexmorgan.dev">hello@alexmorgan.dev</a></li>
+        <li><a href="https://github.com" target="_blank" rel="noreferrer">github.com/alexmorgan</a></li>
+        <li><a href="https://linkedin.com" target="_blank" rel="noreferrer">linkedin.com/in/alexmorgan</a></li>
+        <li>Remote · Worldwide</li>
+      </ul>
+    </header>
+
+    <section>
+      <h2 class="sec-title">Summary</h2>
+      <p class="summary">
+        Frontend developer with 5+ years of experience building fast, clear, and expressive digital products. Focused on React, Next.js, TypeScript, design systems, and tactile motion engineering across 24+ shipped projects and 8+ product teams.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="sec-title">Experience</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Independent Frontend Developer</h3>
+          <span class="entry-date">2023 — Present</span>
+        </div>
+        <div class="entry-sub">Freelance · Remote</div>
+        <ul>
+          <li>Partner with startups and design teams to architect React, Next.js, and TypeScript web applications.</li>
+          <li>Deliver interactive product showcases using GSAP, Framer Motion, and Three.js with consistent 60 FPS motion.</li>
+          <li>Establish reusable design tokens and accessible UI component libraries to speed up feature delivery.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Frontend Developer</h3>
+          <span class="entry-date">2021 — 2023</span>
+        </div>
+        <div class="entry-sub">Product Engineering Team</div>
+        <ul>
+          <li>Built responsive financial dashboards and multi-step onboarding journeys with strong accessibility standards.</li>
+          <li>Improved Core Web Vitals and interaction latency through code splitting and lean CSS architecture.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Creative Coding &amp; Web Foundations</h3>
+          <span class="entry-date">2020</span>
+        </div>
+        <div class="entry-sub">Early Career &amp; Independent Studies</div>
+        <p>Focused on semantic HTML, CSS layout systems, SVG interaction craft, and modern JavaScript fundamentals.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2 class="sec-title">Selected Projects</h2>
+      <div class="grid-2">
+        <article class="entry">
+          <div class="entry-head">
+            <h3>FINASVYA</h3>
+            <span class="entry-date">2025</span>
+          </div>
+          <p>Featured fintech product experience blending clear hierarchy, refined micro-interactions, and responsive UI craft.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">UI Craft</span></div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Loan Application Platform</h3>
+            <span class="entry-date">2024</span>
+          </div>
+          <p>Step-by-step financial application workflow designed for calm clarity and low user drop-off.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Forms</span><span class="tag">UX</span></div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Crypto Exchange Dashboard</h3>
+            <span class="entry-date">2024</span>
+          </div>
+          <p>Real-time market workspace structured to keep high-velocity charts and order data legible.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Charts</span><span class="tag">Motion</span></div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Interactive Creative Portfolio</h3>
+            <span class="entry-date">2025</span>
+          </div>
+          <p>Zero-dependency static showcase featuring animated owl SVG gaze tracking and scroll choreography.</p>
+          <div class="tags"><span class="tag">Vanilla JS</span><span class="tag">SVG Art</span><span class="tag">CSS</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">Skills &amp; Toolkit</h2>
+      <div class="grid-2">
+        <div class="entry">
+          <div class="entry-sub" style="margin-bottom:4px;">Frontend</div>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-sub" style="margin-bottom:4px;">Styling, Motion &amp; Tools</div>
+          <div class="tags">
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">Design Systems</span>
+            <span class="tag">GSAP</span>
+            <span class="tag">Three.js</span>
+            <span class="tag">Framer Motion</span>
+            <span class="tag">Figma</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="note">
+      <span>Sample template resume — replace details with your own before publishing.</span>
+      <span>© 2025 Alex Morgan</span>
+    </footer>
+  </main>
+</body>
+</html>
