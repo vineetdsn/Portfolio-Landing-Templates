@@ -54,7 +54,7 @@ export function Modals({
                   Message Sent!
                 </h3>
                 <p style={{ color: "#64748B", fontSize: 15 }}>
-                  Thank you for reaching out! Alex will get back to you within 24 hours.
+                  Thank you for reaching out! Maya will get back to you within 24 hours.
                 </p>
               </div>
             ) : (
@@ -84,7 +84,7 @@ export function Modals({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Alex Morgan"
+                      placeholder="e.g. Jordan Lee"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       style={{
@@ -105,7 +105,7 @@ export function Modals({
                     <input
                       type="email"
                       required
-                      placeholder="alex@company.com"
+                      placeholder="jordan@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       style={{

@@ -38,16 +38,16 @@ export interface EducationItem {
 }
 
 export const PROFILE_DATA = {
-  name: "Alex Morgan",
+  name: "Maya Nair",
   title: "Full-Stack Developer",
-  pronouns: "He/Him",
+  pronouns: "She/Her",
   tagline: "I build digital products that are fast, scalable and thoughtfully designed.",
   location: "San Francisco, CA · Available Worldwide",
-  email: "alex.morgan.dev@example.com",
-  website: "alexmorgan.dev",
-  linkedin: "linkedin.com/in/alexmorgan-dev",
-  github: "github.com/alexmorgan-dev",
-  twitter: "x.com/alexmorgan_dev",
+  email: "maya.nair.dev@example.com",
+  website: "mayanair.dev",
+  linkedin: "linkedin.com/in/mayanair-dev",
+  github: "github.com/mayanair-dev",
+  twitter: "x.com/mayanair_dev",
   edition: "2025 Edition",
   bio: "I'm a full-stack developer who loves turning ideas into real-world web and mobile applications. I enjoy solving complex problems, writing clean resilient code, and creating smooth user experiences.",
   motto: "Code. Create. Elevate.",
@@ -103,7 +103,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Zustand"],
     metrics: "42% faster task completion rate · 10k+ active users",
     previewUrl: "https://tasky-workspace.demo",
-    githubUrl: "https://github.com/alexmorgan-dev/tasky",
+    githubUrl: "https://github.com/mayanair-dev/tasky",
   },
   {
     id: "shopease",
@@ -115,7 +115,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     tags: ["React 19", "Node.js", "Stripe API", "PostgreSQL", "Redis"],
     metrics: "99.98% checkout uptime · 3.2x mobile conversion lift",
     previewUrl: "https://shopease-market.demo",
-    githubUrl: "https://github.com/alexmorgan-dev/shopease",
+    githubUrl: "https://github.com/mayanair-dev/shopease",
   },
   {
     id: "fintrack",
@@ -127,7 +127,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     tags: ["TypeScript", "Next.js", "Plaid API", "Chart.js", "Tailwind"],
     metrics: "$12M+ tracked volume · Zero security incidents",
     previewUrl: "https://fintrack-finance.demo",
-    githubUrl: "https://github.com/alexmorgan-dev/fintrack",
+    githubUrl: "https://github.com/mayanair-dev/fintrack",
   },
   {
     id: "wanderly",
@@ -139,7 +139,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     tags: ["React Native", "Mapbox GL", "Node.js", "OpenAI API", "Expo"],
     metrics: "4.9/5 App Store Rating · 25,000+ custom itineraries",
     previewUrl: "https://wanderly-travel.demo",
-    githubUrl: "https://github.com/alexmorgan-dev/wanderly",
+    githubUrl: "https://github.com/mayanair-dev/wanderly",
   },
 ];
 
