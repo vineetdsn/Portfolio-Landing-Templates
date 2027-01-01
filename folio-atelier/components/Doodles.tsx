@@ -87,9 +87,9 @@ export function DoodleArrow({ className = "", color = "#4B5563", direction = "do
   );
 }
 
-export function DoodleSquiggle({ className = "", color = "#E11D48", width = 80, height = 12 }: { className?: string; color?: string; width?: number; height?: number }) {
+export function DoodleSquiggle({ className = "", color = "#E11D48", width = 80, height = 12 }: { className?: string; color?: string; width?: number | string; height?: number }) {
   return (
-    <svg width={width} height={height} viewBox="0 0 100 14" fill="none" className={className} aria-hidden="true">
+    <svg width={width} height={height} viewBox="0 0 100 14" preserveAspectRatio="none" fill="none" className={className} aria-hidden="true">
       <path
         d="M2 7 C8 2, 14 12, 20 7 C26 2, 32 12, 38 7 C44 2, 50 12, 56 7 C62 2, 68 12, 74 7 C80 2, 86 12, 92 7 C95 4, 98 9, 99 7"
         stroke={color}
